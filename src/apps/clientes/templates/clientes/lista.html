@@ -1,0 +1,38 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between mb-3">
+
+        <h2>Clientes</h2>
+
+        <a
+            href="{% url 'clientes:criar' %}"
+            class="btn btn-primary"
+        >
+            Novo Cliente
+        </a>
+
+    </div>
+
+    <input
+        type="text"
+        name="busca"
+        class="form-control mb-3"
+        placeholder="Buscar cliente..."
+        hx-get="{% url 'clientes:lista' %}"
+        hx-trigger="keyup changed delay:400ms"
+        hx-target="#tabela-clientes"
+    >
+
+    <div id="tabela-clientes">
+
+        {% include 'clientes/partials/tabela_clientes.html' %}
+
+    </div>
+
+</div>
+
+{% endblock %}

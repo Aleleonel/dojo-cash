@@ -1,0 +1,46 @@
+# VENV
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# ENV
+.env
+
+# Database
+db.sqlite3
+
+# Static
+staticfiles/
+media/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtualenv
+.venv/
+
+# Django
+*.sqlite3
+media/
+staticfiles/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

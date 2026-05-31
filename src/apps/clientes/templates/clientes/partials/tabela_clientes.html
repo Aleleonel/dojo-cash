@@ -1,0 +1,58 @@
+<table class="table table-striped">
+
+    <thead>
+
+        <tr>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>Telefone</th>
+            <th>Ações</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for cliente in clientes %}
+
+        <tr>
+
+            <td>{{ cliente.nome }}</td>
+            <td>{{ cliente.cpf }}</td>
+            <td>{{ cliente.telefone }}</td>
+
+            <td>
+
+                <a
+                    href="{% url 'clientes:editar' cliente.id %}"
+                    class="btn btn-sm btn-warning"
+                >
+                    Editar
+                </a>
+
+                <a
+                    href="{% url 'clientes:excluir' cliente.id %}"
+                    class="btn btn-sm btn-danger"
+                >
+                    Excluir
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="4">
+                Nenhum cliente encontrado.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
