@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'apps.cashback',
     'apps.core',
     'apps.indicacoes',
+    'apps.campanhas',
 ]
 
 MIDDLEWARE = [

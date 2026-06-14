@@ -15,6 +15,15 @@ from .services import (
     atualizar_cliente
 )
 
+from .selectors_carteira import (
+    obter_carteira_cliente
+)
+
+from apps.cashback.models import (
+    CarteiraCashback,
+    MovimentoCashback,
+)
+
 
 def cliente_lista(request):
 
@@ -108,3 +117,42 @@ def cliente_excluir(request, pk):
     cliente.soft_delete()
 
     return redirect('clientes:lista')
+
+def cliente_carteira(request, pk):
+
+    context = obter_carteira_cliente(
+        cliente_id=pk
+    )
+
+    return render(
+        request,
+        'clientes/carteira.html',
+        context
+    )
+
+    def cliente_carteira(request, pk):
+        
+        cliente = get_object_or_404(
+            Cliente,
+            pk=pk
+        )
+
+        carteira = cliente.carteira
+
+        movimentos = (
+            MovimentoCashback.objects
+            .filter(cliente=cliente)
+            .order_by('-criado_em')
+        )
+
+        context = {
+            'cliente': cliente,
+            'carteira': carteira,
+            'movimentos': movimentos,
+        }
+
+        return render(
+            request,
+            'clientes/carteira.html',
+            context
+        )

@@ -1,0 +1,189 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+            {{ cliente.nome }}
+        </h2>
+
+        <p class="text-muted mb-0">
+            CPF: {{ cliente.cpf }}
+        </p>
+
+    </div>
+
+    <a
+        href="{% url 'clientes:lista' %}"
+        class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Voltar
+
+    </a>
+
+</div>
+
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Saldo Disponível
+                </small>
+
+                <h3 class="mt-2 text-success">
+                    R$ {{ carteira.saldo_disponivel }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Saldo Pendente
+                </small>
+
+                <h3 class="mt-2 text-warning">
+                    R$ {{ carteira.saldo_pendente }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Utilizado
+                </small>
+
+                <h3 class="mt-2 text-primary">
+                    R$ {{ carteira.saldo_utilizado }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Expirado
+                </small>
+
+                <h3 class="mt-2 text-danger">
+                    R$ {{ carteira.saldo_expirado }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-header bg-white">
+
+        <h5 class="mb-0">
+            Extrato de Cashback
+        </h5>
+
+    </div>
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>Data</th>
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Observação</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for movimento in movimentos %}
+
+                <tr>
+
+                    <td>
+                        {{ movimento.criado_em|date:"d/m/Y H:i" }}
+                    </td>
+
+                    <td>
+                        {{ movimento.get_tipo_display }}
+                    </td>
+
+                    <td>
+                        R$ {{ movimento.valor }}
+                    </td>
+
+                    <td>
+                        {{ movimento.observacao }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center py-4">
+
+                        Nenhum movimento encontrado.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

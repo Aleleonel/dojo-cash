@@ -1,5 +1,9 @@
 from .models import Cliente
 
+from apps.cashback.models import (
+    CarteiraCashback,
+)
+
 
 def criar_cliente(*, dados):
 
@@ -9,6 +13,10 @@ def criar_cliente(*, dados):
         telefone=dados['telefone'],
         email=dados['email'],
         data_aniversario=dados['data_aniversario'],
+    )
+
+    CarteiraCashback.objects.get_or_create(
+        cliente=cliente
     )
 
     return cliente
@@ -23,5 +31,3 @@ def atualizar_cliente(*, cliente, dados):
     cliente.data_aniversario = dados['data_aniversario']
 
     cliente.save()
-
-    return cliente

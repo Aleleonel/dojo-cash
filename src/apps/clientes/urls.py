@@ -19,6 +19,12 @@ urlpatterns = [
         name='criar'
     ),
 
+      path(
+        '<int:pk>/carteira/',
+        views.cliente_carteira,
+        name='carteira'
+    ),
+
     path(
         '<int:pk>/editar/',
         views.cliente_editar,
@@ -30,4 +36,5 @@ urlpatterns = [
         views.cliente_excluir,
         name='excluir'
     ),
+  
 ]

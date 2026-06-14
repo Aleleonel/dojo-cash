@@ -2,34 +2,109 @@
 
 {% block content %}
 
-<div class="container mt-5">
+<div class="d-flex justify-content-between mb-4">
 
-    <div class="d-flex justify-content-between mb-3">
+    <h2>
+        Clientes
+    </h2>
 
-        <h2>Clientes</h2>
+    <a
+        href="{% url 'clientes:criar' %}"
+        class="btn btn-primary">
 
-        <a
-            href="{% url 'clientes:criar' %}"
-            class="btn btn-primary"
-        >
-            Novo Cliente
-        </a>
+        Novo Cliente
 
-    </div>
+    </a>
 
-    <input
-        type="text"
-        name="busca"
-        class="form-control mb-3"
-        placeholder="Buscar cliente..."
-        hx-get="{% url 'clientes:lista' %}"
-        hx-trigger="keyup changed delay:400ms"
-        hx-target="#tabela-clientes"
-    >
+</div>
 
-    <div id="tabela-clientes">
+<div class="card shadow-sm">
 
-        {% include 'clientes/partials/tabela_clientes.html' %}
+    <div class="card-body">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Cliente</th>
+                    <th>CPF</th>
+                    <th>Disponível</th>
+                    <th>Pendente</th>
+                    <th></th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cliente in clientes %}
+
+                <tr>
+
+                    <td>
+                        {{ cliente.nome }}
+                    </td>
+
+                    <td>
+                        {{ cliente.cpf }}
+                    </td>
+
+                    <td>
+
+                        {% if cliente.carteira %}
+
+                            R$
+                            {{ cliente.carteira.saldo_disponivel }}
+
+                        {% else %}
+
+                            R$ 0,00
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if cliente.carteira %}
+
+                            R$
+                            {{ cliente.carteira.saldo_pendente }}
+
+                        {% else %}
+
+                            R$ 0,00
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="/clientes/{{ cliente.id }}/"
+                            class="btn btn-outline-primary btn-sm">
+
+                            Abrir
+
+                        </a>
+
+                        <a href="{% url 'clientes:carteira' cliente.id %}">
+                            Carteira
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
 
     </div>
 
