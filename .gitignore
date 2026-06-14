@@ -1,40 +1,3 @@
-# VENV
-.venv/
-
-# Python
-__pycache__/
-*.pyc
-
-# ENV
-.env
-
-# Database
-db.sqlite3
-
-# Static
-staticfiles/
-media/
-
-# IDE
-.vscode/
-.idea/
-
-# Logs
-*.log
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-
-# Virtualenv
-.venv/
-
-# Django
-*.sqlite3
-media/
-staticfiles/
-
 # Environment
 .env
 
@@ -42,5 +5,29 @@ staticfiles/
 .vscode/
 .idea/
 
-# OS
+# OS files
 .DS_Store
+Thumbs.db
+
+# Database
+*.sqlite3
+
+# Coverage
+.coverage
+htmlcov/
+
+# Pytest
+.pytest_cache/
+
+# Render
+.render.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtualenv
+.venv/
+venv/
